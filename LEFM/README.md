@@ -91,6 +91,8 @@ The library contains **541 audited main theorems** (95 in the core library and 4
 
 ## Toolchains & Building
 
+The modules in this folder import one another as `AST.*` (for example `import AST.VonKochRH`), so they build inside a Lake project whose library root is `AST/`. The complete project, with its `lean-toolchain`, `lakefile` and `lake-manifest.json`, is in the Zenodo deposit of version 30 ([`10.5281/zenodo.25013360`](https://doi.org/10.5281/zenodo.25013360)); the Colab notebook below sets it up automatically.
+
 ### 1. Main `AST.LEFM` Project (V1–V33)
 - **Lean:** `leanprover/lean4:v4.37.0-rc2`
 - **Mathlib:** `0c200c9b54fe785fbaeea52be8f47c60245788bc`
@@ -98,7 +100,6 @@ The library contains **541 audited main theorems** (95 in the core library and 4
 ```bash
 lake exe cache get
 lake build
-
 ```
 
 ### 2. Combined `grh-compact` Bridge Project (V34)
@@ -106,7 +107,7 @@ lake build
 * **Lean:** `leanprover/lean4:v4.35.0`
 * **Mathlib:** `56a005855ea17e0b0958f73ec801ae140b0a1679`
 
-The V34 bridge integrates `ArithmeticInterface.lean` and compatibility backports alongside `grh-compact` without modifying `grh-compact` itself. See `test_ast_grh_bridge.py` and `ast-grh-bridge.zip` for automated setup, `#print axioms` auditing, and `leanchecker` replay.
+The bridge is `ArithmeticInterface.lean`. It states the output of `grh-compact` as one hypothesis, `DirichletHalfPlaneInput` (word for word `grh-compact`'s `DirichletLNonvanishingRightOfHalf`), and proves from it RH, the ε-bounds for ψ, GRH for every χ ≠ 1, and consequences 2 and 7. It imports only Mathlib and AST.LEFM and does not modify `grh-compact`.
 
 ---
 
@@ -115,12 +116,10 @@ The V34 bridge integrates `ArithmeticInterface.lean` and compatibility backports
 * **End-to-End Colab Notebook:** [`GRH_AST_LEFM_FINAL.ipynb`](https://github.com/frank-morales2020/AST/blob/main/GRH_AST_LEFM_FINAL.ipynb) executes the Green–Tao core, the V32 RH/GRH layer, the V33 classical theorems and numerical checks (`ast_stages_test.py`), and the V34 `grh-compact` bridge (`test_ast_grh_bridge.py`) in a single reproducible session (`seed = 123`).
 * **Python Dependencies (Numerical & Interval Certificates):** `mpmath`, `numpy`, and `python-flint` (Arb ball arithmetic).
 * **Verified Numerical Ranges:**
-* All **200,000** nontrivial zeros of $\zeta(s)$ up to $T = 139,502.352242$ certified on the critical line via Arb + Turing's method.
-* All **5,466** zeros up to height $100$ across all **79** primitive Dirichlet characters of conductor $q \le 20$ (plus **3,027** zeros up to height $200$ for real primitive characters of conductor $q \le 30$).
-* Full Weil quadratic form certified strictly positive on every window up to $c = 9$ ($\log c \approx 2.20$) at 512-bit Arb precision.
-* Robin's inequality verified up to $10^9$, Li's criterion up to $\lambda_{200}$, explicit-formula ledgers up to $c = 10^7$, and prime-block deviations up to $X = 10^{11}$.
-
-
+  * All **200,000** nontrivial zeros of $\zeta(s)$ up to $T = 139,502.352242$ certified on the critical line via Arb + Turing's method.
+  * All **5,466** zeros up to height $100$ across all **79** primitive Dirichlet characters of conductor $q \le 20$ (plus **3,027** zeros up to height $200$ for real primitive characters of conductor $q \le 30$).
+  * Full Weil quadratic form certified strictly positive on every window up to $c = 9$ ($\log c \approx 2.20$) at 512-bit Arb precision.
+  * Robin's inequality verified up to $10^9$, Li's criterion up to $\lambda_{200}$, explicit-formula ledgers up to $c = 10^7$, and prime-block deviations up to $X = 10^{11}$.
 
 ---
 
@@ -129,12 +128,6 @@ The V34 bridge integrates `ArithmeticInterface.lean` and compatibility backports
 * **Main Preprint (Version 30):** Frank Morales Aguilera, *One Euler Kernel for Riemann and Green–Tao: Lean-Verified Equivalences, Unconditional Consequences and Certified Computation*, Zenodo (2026), [`10.5281/zenodo.25013360`](https://doi.org/10.5281/zenodo.25013360)
 * **Companion Green–Tao Paper:** [`10.5281/zenodo.24856142`](https://doi.org/10.5281/zenodo.24856142)
 * **Independent Audit of `grh-compact`:** [`10.5281/zenodo.24967354`](https://doi.org/10.5281/zenodo.24967354)
-* **PNT in the Exponent Ladder & Twisted Scan to $10^{10}$:** [`10.5281/zenodo.24970645`](https://www.google.com/search?q=https://doi.org/10.5281/zenodo.24970645)
+* **PNT in the Exponent Ladder & Twisted Scan to $10^{10}$:** [`10.5281/zenodo.24970645`](https://doi.org/10.5281/zenodo.24970645)
 
 **Author:** Frank Morales Aguilera, BEng, MEng, SMIEEE — Sovereign Machine Laboratory (SOMALA), Montréal, Canada (`frank.morales@sovereign-machine-lab.ai` | ORCID: [`0009-0003-9528-0745`](https://orcid.org/0009-0003-9528-0745))
-
-```
-
-Let me know if you want to adjust any descriptions or add a Python quickstart block right into the README.
-
-```
