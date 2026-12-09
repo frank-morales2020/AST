@@ -15,15 +15,15 @@ The library contains **541 audited main theorems** (95 in the core library and 4
 ## Core Contributions
 
 1. **One Six-Prime Kernel for Two Problems**
-   - Splits $\zeta(s) = E(s)\mathcal{T}(s)$ on $\operatorname{Re} s > 0$, locating every nontrivial zero in the tail $\mathcal{T}(s) = \zeta(s)/E(s)$.
-   - Proves sharp critical-line bounds $0.1120 \le |E(\tfrac{1}{2} + it)| \le 46.54$, where the upper bound is attained at $s = \tfrac{1}{2}$ and the lower bound is the exact Kronecker infimum.
+   - Splits $\zeta(s) = E(s)\mathcal{T}(s)$ on $\mathrm{Re} s \gt 0$, locating every nontrivial zero in the tail $\mathcal{T}(s) = \zeta(s)/E(s)$.
+   - Proves sharp critical-line bounds $0.1120 \le \lvert E(\tfrac{1}{2} + it)\rvert  \le 46.54$, where the upper bound is attained at $s = \tfrac{1}{2}$ and the lower bound is the exact Kronecker infimum.
 
 2. **Green–Tao Singular Series Enclosures ($s = 1$)**
    - Proves that the local factors $\beta_p(k)$ of the Hardy–Littlewood singular series $\mathfrak{S}_k$ factor through $E(1) = \frac{1001}{192}$.
    - Encloses $\mathfrak{S}_k$ from both sides via truncations, yielding $\mathfrak{S}_3 \approx 1.320323$, $\mathfrak{S}_4 \approx 2.85824$, $\mathfrak{S}_5 \approx 4.1512$, and $\mathfrak{S}_6 \approx 10.1317$.
 
 3. **Bidirectional Equivalences & Exponent Ladder**
-   - Formalizes both directions of key equivalences: $\text{RH} \iff \psi(x) = x + O(x^{1/2+\epsilon}) \iff \text{BlockBoundEps} \iff \text{analytic continuation of } -\zeta'/\zeta \text{ to } \operatorname{Re} s > \tfrac{1}{2}$.
+   - Formalizes both directions of key equivalences: $\text{RH} \iff \psi(x) = x + O(x^{1/2+\epsilon}) \iff \text{BlockBoundEps} \iff \text{analytic continuation of } -\zeta'/\zeta \text{ to } \mathrm{Re} s \gt \tfrac{1}{2}$.
    - Establishes the exponent ladder and converse across every rung $\theta \in [\tfrac{1}{2}, 1]$ for $\zeta(s)$ and every Dirichlet $L$-function $L(s, \chi)$ ($\chi \neq 1$).
 
 4. **Unconditional Classical Theory (V33)**
@@ -42,21 +42,21 @@ The library contains **541 audited main theorems** (95 in the core library and 4
 | `LEFM.lean` | Core Euler operator, Green–Tao factorization & truncation enclosures (`GreenTao`, `GreenTaoBridge`, `GreenTaoBounds`) |
 | `RHTail.lean` | Kernel/tail factorization, zero transfer, half-strip reduction, critical-line bounds |
 | `RHSharp.lean` | Sharpness of the upper kernel bound at $s = 1/2$ |
-| `RHFrontier.lean` | 3-4-1 trigonometric inequality, tail nonvanishing on $\operatorname{Re} s \ge 1$, `RHUpTo T` |
+| `RHFrontier.lean` | 3-4-1 trigonometric inequality, tail nonvanishing on $\mathrm{Re} s \ge 1$, `RHUpTo T` |
 | `RHConnes.lean` | Connes' cutoff $c = 13$ identification with $R$ and $E(s)$ |
 | `RHCertify.lean` | Schur complement step for certified Weil positivity |
 | `RHPartition.lean` | Half-window inequality and Euler product splitting over prime blocks |
 | `RHSets.lean` | Disjoint partition of primes into $R$ and tail blocks |
 | `RHLedger.lean` | Explicit-formula ledger bookkeeping, monotonicity, and non-overspend bounds |
 | `RHBlockBound.lean` | Prime-block deviation algebra and `BlockBound C` definition |
-| `RHZeroFree.lean` | Analytic continuation of $-\zeta'/\zeta$ to $\operatorname{Re} s > 1/2 \implies \text{RH}$ |
-| `RHSqrtSum.lean` | Telescoping bound $\|2\sqrt{n} - \sum_{k \le n} k^{-1/2}\| \le 2$ |
-| `RHChebyshev.lean` | Dyadic chain bound $\|F(n)\| = O(\log^3 n)$ from `BlockBound C` |
+| `RHZeroFree.lean` | Analytic continuation of $-\zeta'/\zeta$ to $\mathrm{Re} s \gt 1/2 \implies \text{RH}$ |
+| `RHSqrtSum.lean` | Telescoping bound $\lvert 2\sqrt{n} - \sum_{k \le n} k^{-1/2}\rvert  \le 2$ |
+| `RHChebyshev.lean` | Dyadic chain bound $\lvert F(n)\rvert  = O(\log^3 n)$ from `BlockBound C` |
 | `RHContinuation.lean` | Mellin continuation of $-\zeta'/\zeta$ and `BlockBound C → RiemannHypothesis` |
 | `RHBlockBoundEps.lean` | Weaker $\epsilon$-form block bound `BlockBoundEps → RiemannHypothesis` |
 | `RHConverse.lean` | Equivalence `BlockBoundEps ↔ FBoundEps` |
 | `RHPartialSum.lean` | Summation by parts: $\psi(x) = x + O(x^{1/2+\epsilon}) \implies \text{RH}$ |
-| `GRHContinuation.lean` | $F_\chi(n) = O_\epsilon(n^\epsilon) \implies L(s, \chi) \neq 0$ for $\operatorname{Re} s > 1/2$ ($\chi \neq 1$) |
+| `GRHContinuation.lean` | $F_\chi(n) = O_\epsilon(n^\epsilon) \implies L(s, \chi) \neq 0$ for $\mathrm{Re} s \gt 1/2$ ($\chi \neq 1$) |
 | `GRHPartialSum.lean` | Complex summation by parts from $\psi(x, \chi) = O_\epsilon(x^{1/2+\epsilon})$ |
 | `GRHFunctional.lean` | Functional equation reflection for primitive characters $\chi \neq 1$ |
 | `GRHAll.lean` | Extension of GRH reduction from primitive $\chi^*$ to all $\chi \neq 1$ |
@@ -64,13 +64,13 @@ The library contains **541 audited main theorems** (95 in the core library and 4
 | `GRHTheta.lean` | Exponent ladder ($\theta \in [0, 1]$), critical strip confinement, and ladder exponent $\Theta(\chi)$ |
 | `RHZeroRegion.lean` | Twisted 3-4-1 inequality and de la Vallée Poussin reduction from three bounds |
 | `RHZeroRegionChar.lean` | Pole bound for $-\zeta'/\zeta$ and zero-free regions for $\zeta$ and $L(s, \chi)$ |
-| `LandauZeroFreeDisc.lean` | Landau's lemma on a zero-free disc ($\|f'/f(s_0)\| \le 2M/r$) |
+| `LandauZeroFreeDisc.lean` | Landau's lemma on a zero-free disc ($\lvert f'/f(s_0)\rvert  \le 2M/r$) |
 | `PsiPNT.lean` | Prime Number Theorem $\psi(x) = x + o(x)$ and $\psi(x, \chi) = o(x)$ in the ladder |
 | `PsiPNTBridge.lean` | Bridge between Mathlib's `vonMangoldt` and AST definitions |
-| `RHEquiv.lean` | Bidirectional equivalence $\text{RH} \iff -\zeta'/\zeta$ continues to $\operatorname{Re} s > 1/2, s \neq 1$ |
+| `RHEquiv.lean` | Bidirectional equivalence $\text{RH} \iff -\zeta'/\zeta$ continues to $\mathrm{Re} s \gt 1/2, s \neq 1$ |
 | `ZetaGrowth.lean` | Euler–Maclaurin continuation terms $g_n(s)$ for $\zeta(s)$ |
-| `ZetaGrowthCont.lean` | Continuation of $\zeta(s)$ to $\operatorname{Re} s > 1/2$ and growth bound $\zeta(\sigma + it) = O(\|t\|)$ |
-| `LogDerivRH.lean` | Bound $\zeta'/\zeta(s) = O(\|t\|^\epsilon)$ on $\sigma \ge 1/2 + \epsilon$ under RH |
+| `ZetaGrowthCont.lean` | Continuation of $\zeta(s)$ to $\mathrm{Re} s \gt 1/2$ and growth bound $\zeta(\sigma + it) = O(\lvert t\rvert )$ |
+| `LogDerivRH.lean` | Bound $\zeta'/\zeta(s) = O(\lvert t\rvert ^\epsilon)$ on $\sigma \ge 1/2 + \epsilon$ under RH |
 | `PsiVonKoch.lean` | Smoothed Perron inversion and unsmoothing ($\zeta'/\zeta$ small $\implies \psi(x) = x + O(x^{1/2+\epsilon})$) |
 | `VonKochRH.lean` | Bidirectional von Koch equivalence $\text{RH} \iff \psi(x) = x + O(x^{1/2+\epsilon})$ |
 | `BlockBoundRH.lean` | Bidirectional equivalence $\text{RH} \iff \text{BlockBoundEps} \iff \text{FBoundEps}$ |
