@@ -35,57 +35,57 @@ The library contains **541 audited main theorems** (95 in the core library and 4
 
 ---
 
-## Repository Structure
+## Files in `LEFM/` (47 Lean Modules)
 
-| Module / File | Theorems | Description |
-| :--- | :---: | :--- |
-| `AST/LEFM.lean` | 95 | Core Euler operator, Green–Tao factorization & truncation enclosures (`GreenTao`, `GreenTaoBridge`, `GreenTaoBounds`) |
-| `AST/RHTail.lean` | 11 | Kernel/tail factorization, zero transfer, half-strip reduction, critical-line bounds |
-| `AST/RHSharp.lean` | 3 | Sharpness of the upper kernel bound at $s = 1/2$ |
-| `AST/RHFrontier.lean` | 7 | 3-4-1 trigonometric inequality, tail nonvanishing on $\operatorname{Re} s \ge 1$, `RHUpTo T` |
-| `AST/RHConnes.lean` | 3 | Connes' cutoff $c = 13$ identification with $R$ and $E(s)$ |
-| `AST/RHCertify.lean` | 3 | Schur complement step for certified Weil positivity |
-| `AST/RHPartition.lean` | 6 | Half-window inequality and Euler product splitting over prime blocks |
-| `AST/RHSets.lean` | 4 | Disjoint partition of primes into $R$ and tail blocks |
-| `AST/RHLedger.lean` | 11 | Explicit-formula ledger bookkeeping, monotonicity, and non-overspend bounds |
-| `AST/RHBlockBound.lean` | 7 | Prime-block deviation algebra and `BlockBound C` definition |
-| `AST/RHZeroFree.lean` | 12 | Analytic continuation of $-\zeta'/\zeta$ to $\operatorname{Re} s > 1/2 \implies \text{RH}$ |
-| `AST/RHSqrtSum.lean` | 3 | Telescoping bound $|2\sqrt{n} - \sum_{k \le n} k^{-1/2}| \le 2$ |
-| `AST/RHChebyshev.lean` | 4 | Dyadic chain bound $|F(n)| = O(\log^3 n)$ from `BlockBound C` |
-| `AST/RHContinuation.lean` | 24 | Mellin continuation of $-\zeta'/\zeta$ and `BlockBound C → RiemannHypothesis` |
-| `AST/RHBlockBoundEps.lean` | 11 | Weaker $\epsilon$-form block bound `BlockBoundEps → RiemannHypothesis` |
-| `AST/RHConverse.lean` | 5 | Equivalence `BlockBoundEps ↔ FBoundEps` |
-| `AST/RHPartialSum.lean` | 11 | Summation by parts: $\psi(x) = x + O(x^{1/2+\epsilon}) \implies \text{RH}$ |
-| `AST/GRHContinuation.lean` | 16 | $F_\chi(n) = O_\epsilon(n^\epsilon) \implies L(s, \chi) \neq 0$ for $\operatorname{Re} s > 1/2$ ($\chi \neq 1$) |
-| `AST/GRHPartialSum.lean` | 7 | Complex summation by parts from $\psi(x, \chi) = O_\epsilon(x^{1/2+\epsilon})$ |
-| `AST/GRHFunctional.lean` | 12 | Functional equation reflection for primitive characters $\chi \neq 1$ |
-| `AST/GRHAll.lean` | 7 | Extension of GRH reduction from primitive $\chi^*$ to all $\chi \neq 1$ |
-| `AST/GRHTransfer.lean` | 11 | Twisted prime-sum transfer and twisted block-bound equivalence |
-| `AST/GRHTheta.lean` | 61 | Exponent ladder ($\theta \in [0, 1]$), critical strip confinement, and ladder exponent $\Theta(\chi)$ |
-| `AST/RHZeroRegion.lean` | 15 | Twisted 3-4-1 inequality and de la Vallée Poussin reduction from three bounds |
-| `AST/RHZeroRegionChar.lean` | 9 | Pole bound for $-\zeta'/\zeta$ and zero-free regions for $\zeta$ and $L(s, \chi)$ |
-| `AST/LandauZeroFreeDisc.lean` | 6 | Landau's lemma on a zero-free disc ($|f'/f(s_0)| \le 2M/r$) |
-| `AST/PsiPNT.lean` | 9 | Prime Number Theorem $\psi(x) = x + o(x)$ and $\psi(x, \chi) = o(x)$ in the ladder |
-| `AST/PsiPNTBridge.lean` | 7 | Bridge between Mathlib's `vonMangoldt` and AST definitions |
-| `AST/ZetaGrowth.lean` | 7 | Euler–Maclaurin continuation terms $g_n(s)$ for $\zeta(s)$ |
-| `AST/ZetaGrowthCont.lean` | 12 | Continuation of $\zeta(s)$ to $\operatorname{Re} s > 1/2$ and growth bound $\zeta(\sigma + it) = O(|t|)$ |
-| `AST/RHEquiv.lean` | 4 | Bidirectional equivalence $\text{RH} \iff -\zeta'/\zeta$ continues to $\operatorname{Re} s > 1/2, s \neq 1$ |
-| `AST/LogDerivRH.lean` | 4 | Bound $\zeta'/\zeta(s) = O(|t|^\epsilon)$ on $\sigma \ge 1/2 + \epsilon$ under RH |
-| `AST/PsiVonKoch.lean` | 17 | Smoothed Perron inversion and unsmoothing ($\zeta'/\zeta$ small $\implies \psi(x) = x + O(x^{1/2+\epsilon})$) |
-| `AST/VonKochRH.lean` | 3 | Bidirectional von Koch equivalence $\text{RH} \iff \psi(x) = x + O(x^{1/2+\epsilon})$ |
-| `AST/BlockBoundRH.lean` | 3 | Bidirectional equivalence $\text{RH} \iff \text{BlockBoundEps} \iff \text{FBoundEps}$ |
-| `AST/LadderConverse.lean` | 12 | Converse of the exponent ladder for $L(s, \chi)$ and low-zero compactness |
-| `AST/ZetaLadder.lean` | 17 | Bidirectional exponent ladder for $\zeta(s)$ with RH as the bottom rung $\theta = 1/2$ |
-| `AST/LandauZeros.lean` | 16 | Landau's lemma with zeros and unconditional de la Vallée Poussin regions |
-| `AST/PNTError.lean` | 19 | Unconditional error term $O(x e^{-c\sqrt{\log x}})$ for $\psi(x)$ and $\psi(x, \chi)$ |
-| `AST/PrimeGapCore.lean` | 5 | Prime gap lemmas and Bertrand's postulate for real $x$ |
-| `AST/PrimeGapsRH.lean` | 3 | Prime in every $(x, x + K x^{1/2+\epsilon}]$ under RH |
-| `AST/PrimeGapsPNT.lean` | 3 | Unconditional prime in every $(x, x + K x e^{-c\sqrt{\log x}}]$ |
-| `AST/Consequence3.lean` | 5 | Miller's strong probable prime test and deterministic primality under Bach's bound |
-| `AST/Consequence6.lean` | 4 | Hilbert–Pólya spectral criterion and equivalence with real ordinates |
-| `AST/Consequence7.lean` | 4 | Incremental next-prime search bound under RH and stream cipher round-trip |
-| `AST/ArithmeticInterface.lean` | 11 | Interface deriving RH, GRH, block bounds, and gaps from `DirichletHalfPlaneInput` |
-| `Bridge/GrhCompact.lean` | 12 | Combined-project bridge discharging the hypothesis via `grh-compact` |
+| File | Description |
+| :--- | :--- |
+| `LEFM.lean` | Core Euler operator, Green–Tao factorization & truncation enclosures (`GreenTao`, `GreenTaoBridge`, `GreenTaoBounds`) |
+| `RHTail.lean` | Kernel/tail factorization, zero transfer, half-strip reduction, critical-line bounds |
+| `RHSharp.lean` | Sharpness of the upper kernel bound at $s = 1/2$ |
+| `RHFrontier.lean` | 3-4-1 trigonometric inequality, tail nonvanishing on $\operatorname{Re} s \ge 1$, `RHUpTo T` |
+| `RHConnes.lean` | Connes' cutoff $c = 13$ identification with $R$ and $E(s)$ |
+| `RHCertify.lean` | Schur complement step for certified Weil positivity |
+| `RHPartition.lean` | Half-window inequality and Euler product splitting over prime blocks |
+| `RHSets.lean` | Disjoint partition of primes into $R$ and tail blocks |
+| `RHLedger.lean` | Explicit-formula ledger bookkeeping, monotonicity, and non-overspend bounds |
+| `RHBlockBound.lean` | Prime-block deviation algebra and `BlockBound C` definition |
+| `RHZeroFree.lean` | Analytic continuation of $-\zeta'/\zeta$ to $\operatorname{Re} s > 1/2 \implies \text{RH}$ |
+| `RHSqrtSum.lean` | Telescoping bound $\|2\sqrt{n} - \sum_{k \le n} k^{-1/2}\| \le 2$ |
+| `RHChebyshev.lean` | Dyadic chain bound $\|F(n)\| = O(\log^3 n)$ from `BlockBound C` |
+| `RHContinuation.lean` | Mellin continuation of $-\zeta'/\zeta$ and `BlockBound C → RiemannHypothesis` |
+| `RHBlockBoundEps.lean` | Weaker $\epsilon$-form block bound `BlockBoundEps → RiemannHypothesis` |
+| `RHConverse.lean` | Equivalence `BlockBoundEps ↔ FBoundEps` |
+| `RHPartialSum.lean` | Summation by parts: $\psi(x) = x + O(x^{1/2+\epsilon}) \implies \text{RH}$ |
+| `GRHContinuation.lean` | $F_\chi(n) = O_\epsilon(n^\epsilon) \implies L(s, \chi) \neq 0$ for $\operatorname{Re} s > 1/2$ ($\chi \neq 1$) |
+| `GRHPartialSum.lean` | Complex summation by parts from $\psi(x, \chi) = O_\epsilon(x^{1/2+\epsilon})$ |
+| `GRHFunctional.lean` | Functional equation reflection for primitive characters $\chi \neq 1$ |
+| `GRHAll.lean` | Extension of GRH reduction from primitive $\chi^*$ to all $\chi \neq 1$ |
+| `GRHTransfer.lean` | Twisted prime-sum transfer and twisted block-bound equivalence |
+| `GRHTheta.lean` | Exponent ladder ($\theta \in [0, 1]$), critical strip confinement, and ladder exponent $\Theta(\chi)$ |
+| `RHZeroRegion.lean` | Twisted 3-4-1 inequality and de la Vallée Poussin reduction from three bounds |
+| `RHZeroRegionChar.lean` | Pole bound for $-\zeta'/\zeta$ and zero-free regions for $\zeta$ and $L(s, \chi)$ |
+| `LandauZeroFreeDisc.lean` | Landau's lemma on a zero-free disc ($\|f'/f(s_0)\| \le 2M/r$) |
+| `PsiPNT.lean` | Prime Number Theorem $\psi(x) = x + o(x)$ and $\psi(x, \chi) = o(x)$ in the ladder |
+| `PsiPNTBridge.lean` | Bridge between Mathlib's `vonMangoldt` and AST definitions |
+| `RHEquiv.lean` | Bidirectional equivalence $\text{RH} \iff -\zeta'/\zeta$ continues to $\operatorname{Re} s > 1/2, s \neq 1$ |
+| `ZetaGrowth.lean` | Euler–Maclaurin continuation terms $g_n(s)$ for $\zeta(s)$ |
+| `ZetaGrowthCont.lean` | Continuation of $\zeta(s)$ to $\operatorname{Re} s > 1/2$ and growth bound $\zeta(\sigma + it) = O(\|t\|)$ |
+| `LogDerivRH.lean` | Bound $\zeta'/\zeta(s) = O(\|t\|^\epsilon)$ on $\sigma \ge 1/2 + \epsilon$ under RH |
+| `PsiVonKoch.lean` | Smoothed Perron inversion and unsmoothing ($\zeta'/\zeta$ small $\implies \psi(x) = x + O(x^{1/2+\epsilon})$) |
+| `VonKochRH.lean` | Bidirectional von Koch equivalence $\text{RH} \iff \psi(x) = x + O(x^{1/2+\epsilon})$ |
+| `BlockBoundRH.lean` | Bidirectional equivalence $\text{RH} \iff \text{BlockBoundEps} \iff \text{FBoundEps}$ |
+| `LadderConverse.lean` | Converse of the exponent ladder for $L(s, \chi)$ and low-zero compactness |
+| `RHAudit.lean` | Kernel-checked statement and unfolding audit theorems for RH/GRH criteria |
+| `ZetaLadder.lean` | Bidirectional exponent ladder for $\zeta(s)$ with RH as the bottom rung $\theta = 1/2$ |
+| `LandauZeros.lean` | Landau's lemma with zeros and unconditional de la Vallée Poussin regions |
+| `PNTError.lean` | Unconditional error term $O(x e^{-c\sqrt{\log x}})$ for $\psi(x)$ and $\psi(x, \chi)$ |
+| `PrimeGapCore.lean` | Prime gap lemmas and Bertrand's postulate for real $x$ |
+| `PrimeGapsRH.lean` | Prime in every $(x, x + K x^{1/2+\epsilon}]$ under RH |
+| `PrimeGapsPNT.lean` | Unconditional prime in every $(x, x + K x e^{-c\sqrt{\log x}}]$ |
+| `Consequence3.lean` | Miller's strong probable prime test and deterministic primality under Bach's bound |
+| `Consequence6.lean` | Hilbert–Pólya spectral criterion and equivalence with real ordinates |
+| `Consequence7.lean` | Incremental next-prime search bound under RH and stream cipher round-trip |
+| `ArithmeticInterface.lean` | Interface deriving RH, GRH, block bounds, and gaps from `DirichletHalfPlaneInput` |
 
 ---
 
@@ -106,7 +106,7 @@ lake build
 * **Lean:** `leanprover/lean4:v4.35.0`
 * **Mathlib:** `56a005855ea17e0b0958f73ec801ae140b0a1679`
 
-The V34 bridge (`AST/ArithmeticInterface.lean`, `Bridge/GrhCompact.lean`, and `Backport/Compat.lean`) builds alongside `grh-compact` without modifying `grh-compact` itself. See `test_ast_grh_bridge.py` and `ast-grh-bridge.zip` for automated setup, `#print axioms` auditing, and `leanchecker` replay.
+The V34 bridge integrates `ArithmeticInterface.lean` and compatibility backports alongside `grh-compact` without modifying `grh-compact` itself. See `test_ast_grh_bridge.py` and `ast-grh-bridge.zip` for automated setup, `#print axioms` auditing, and `leanchecker` replay.
 
 ---
 
@@ -132,5 +132,9 @@ The V34 bridge (`AST/ArithmeticInterface.lean`, `Bridge/GrhCompact.lean`, and `B
 * **PNT in the Exponent Ladder & Twisted Scan to $10^{10}$:** [`10.5281/zenodo.24970645`](https://www.google.com/search?q=https://doi.org/10.5281/zenodo.24970645)
 
 **Author:** Frank Morales Aguilera, BEng, MEng, SMIEEE — Sovereign Machine Laboratory (SOMALA), Montréal, Canada (`frank.morales@sovereign-machine-lab.ai` | ORCID: [`0009-0003-9528-0745`](https://orcid.org/0009-0003-9528-0745))
+
+```
+
+Let me know if you want to adjust any descriptions or add a Python quickstart block right into the README.
 
 ```
