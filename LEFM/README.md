@@ -1,4 +1,3 @@
-```markdown
 # AST.LEFM — Lean 4 Library
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25013360.svg)](https://doi.org/10.5281/zenodo.25013360)
@@ -133,7 +132,5 @@ The V34 bridge (`AST/ArithmeticInterface.lean`, `Bridge/GrhCompact.lean`, and `B
 * **PNT in the Exponent Ladder & Twisted Scan to $10^{10}$:** [`10.5281/zenodo.24970645`](https://www.google.com/search?q=https://doi.org/10.5281/zenodo.24970645)
 
 **Author:** Frank Morales Aguilera, BEng, MEng, SMIEEE — Sovereign Machine Laboratory (SOMALA), Montréal, Canada (`frank.morales@sovereign-machine-lab.ai` | ORCID: [`0009-0003-9528-0745`](https://orcid.org/0009-0003-9528-0745))
-
-```
 
 ```
