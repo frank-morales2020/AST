@@ -93,6 +93,8 @@ The library contains **541 audited main theorems** (95 in the core library and 4
 
 The modules in this folder import one another as `AST.*` (for example `import AST.VonKochRH`), so they build inside a Lake project whose library root is `AST/`. The complete project, with its `lean-toolchain`, `lakefile` and `lake-manifest.json`, is in the Zenodo deposit of version 30 ([`10.5281/zenodo.25013360`](https://doi.org/10.5281/zenodo.25013360)); the Colab notebook below sets it up automatically.
 
+**Build test from GitHub:** [`AST_LEFM_GITHUB_TEST.ipynb`](https://github.com/frank-morales2020/AST/blob/main/AST_LEFM_GITHUB_TEST.ipynb) (opens in Colab) clones this folder, sets up the Lake project (Lean v4.37.0-rc2, Mathlib `0c200c9b`), and compiles all 47 modules one at a time in import order. Recorded run (9 Dec 2026): 47/47 built, 0 errors, 0 `sorry`.
+
 ### 1. Main `AST.LEFM` Project (V1–V33)
 - **Lean:** `leanprover/lean4:v4.37.0-rc2`
 - **Mathlib:** `0c200c9b54fe785fbaeea52be8f47c60245788bc`
