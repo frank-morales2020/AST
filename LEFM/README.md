@@ -35,11 +35,13 @@ The library contains **541 audited main theorems** (95 in the core library and 4
 
 ---
 
-## Files in `LEFM/` (47 Lean Modules)
+## Files in `LEFM/` (49 Lean Modules)
 
 | File | Description |
 | :--- | :--- |
-| `LEFM.lean` | Core Euler operator, Green–Tao factorization & truncation enclosures (`GreenTao`, `GreenTaoBridge`, `GreenTaoBounds`) |
+| `LEFM.lean` | Core Euler operator and Green–Tao factorization through $E(1) = 1001/192$ (namespace `GreenTao`, 15 theorems) |
+| `GreenTaoBridge.lean` | Identifies `L1Factor` with the kernel at $s = 1$: $E_R(1) = 1001/192$ (4 theorems) |
+| `GreenTaoBounds.lean` | Two-sided truncation enclosures of the singular series $\mathfrak{S}_k$ (`greenTao_truncation_enclosure`, 16 theorems) |
 | `RHTail.lean` | Kernel/tail factorization, zero transfer, half-strip reduction, critical-line bounds |
 | `RHSharp.lean` | Sharpness of the upper kernel bound at $s = 1/2$ |
 | `RHFrontier.lean` | 3-4-1 trigonometric inequality, tail nonvanishing on $\mathrm{Re} s \ge 1$, `RHUpTo T` |
@@ -93,7 +95,7 @@ The library contains **541 audited main theorems** (95 in the core library and 4
 
 The modules in this folder import one another as `AST.*` (for example `import AST.VonKochRH`), so they build inside a Lake project whose library root is `AST/`. The complete project, with its `lean-toolchain`, `lakefile` and `lake-manifest.json`, is in the Zenodo deposit of version 30 ([`10.5281/zenodo.25013360`](https://doi.org/10.5281/zenodo.25013360)); the Colab notebook below sets it up automatically.
 
-**Build test from GitHub:** [`AST_LEFM_GITHUB_TEST.ipynb`](https://github.com/frank-morales2020/AST/blob/main/AST_LEFM_GITHUB_TEST.ipynb) (opens in Colab) clones this folder, sets up the Lake project (Lean v4.37.0-rc2, Mathlib `0c200c9b`), and compiles all 47 modules one at a time in import order. Recorded run (9 Dec 2026): 47/47 built, 0 errors, 0 `sorry`.
+**Build test from GitHub:** [`AST_LEFM_GITHUB_TEST.ipynb`](https://github.com/frank-morales2020/AST/blob/main/AST_LEFM_GITHUB_TEST.ipynb) (opens in Colab) clones this folder, sets up the Lake project (Lean v4.37.0-rc2, Mathlib `0c200c9b`), and compiles all modules one at a time in import order. Recorded runs (9–10 Dec 2026): all modules built with 0 errors and 0 `sorry`; `#print axioms` on all 35 Green–Tao theorems gives 35/35 with standard axioms only.
 
 ### 1. Main `AST.LEFM` Project (V1–V33)
 - **Lean:** `leanprover/lean4:v4.37.0-rc2`
