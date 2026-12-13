@@ -8,7 +8,7 @@
 
 $$E(s) = \prod_{p \in R} (1 - p^{-s})^{-1}$$
 
-The library contains **541 audited main theorems** (95 in the core library and 446 across the RH, GRH, classical, and bridge layers). Every theorem compiles with zero `sorry` statements and depends strictly on Lean's three standard axioms: `propext`, `Classical.choice`, and `Quot.sound`.
+The library contains **541 audited main theorems** (95 in the core library and 446 across the RH, GRH, classical, and bridge layers). Every theorem compiles with zero `sorry` statements and depends strictly on Lean's three standard axioms: `propext`, `Classical.choice`, and `Quot.sound`. That count is of audited main statements; counting every declaration instead, including the helper lemmas supporting them, the 49 modules in this folder hold 682 theorems, or 723 theorems and lemmas together.
 
 ---
 
@@ -16,7 +16,7 @@ The library contains **541 audited main theorems** (95 in the core library and 4
 
 1. **One Six-Prime Kernel for Two Problems**
    - Splits $\zeta(s) = E(s)\mathcal{T}(s)$ on $\mathrm{Re} s \gt 0$, locating every nontrivial zero in the tail $\mathcal{T}(s) = \zeta(s)/E(s)$.
-   - Proves sharp critical-line bounds $0.1120 \le \lvert E(\tfrac{1}{2} + it)\rvert  \le 46.54$, where the upper bound is attained at $s = \tfrac{1}{2}$ and the lower bound is the exact Kronecker infimum.
+   - Proves sharp critical-line bounds $0.1120 \le \lvert E(\tfrac{1}{2} + it)\rvert  \le 46.5426$, where the upper bound is attained at $s = \tfrac{1}{2}$ and the lower bound is the exact Kronecker infimum.
 
 2. **Green–Tao Singular Series Enclosures ($s = 1$)**
    - Proves that the local factors $\beta_p(k)$ of the Hardy–Littlewood singular series $\mathfrak{S}_k$ factor through $E(1) = \frac{1001}{192}$.
@@ -96,6 +96,8 @@ The library contains **541 audited main theorems** (95 in the core library and 4
 The modules in this folder import one another as `AST.*` (for example `import AST.VonKochRH`), so they build inside a Lake project whose library root is `AST/`. The complete project, with its `lean-toolchain`, `lakefile` and `lake-manifest.json`, is in the Zenodo deposit of version 30 ([`10.5281/zenodo.25013360`](https://doi.org/10.5281/zenodo.25013360)); the Colab notebook below sets it up automatically.
 
 **Build test from GitHub:** [`AST_LEFM_GITHUB_TEST.ipynb`](https://github.com/frank-morales2020/AST/blob/main/AST_LEFM_GITHUB_TEST.ipynb) (opens in Colab) clones this folder, sets up the Lake project (Lean v4.37.0-rc2, Mathlib `0c200c9b`), and compiles all modules one at a time in import order. Recorded runs (9–10 Dec 2026): all modules built with 0 errors and 0 `sorry`; `#print axioms` on all 35 Green–Tao theorems gives 35/35 with standard axioms only.
+
+**Numerical suite tied to these theorems:** [`QC_AST_LEAN_LINK_EXTENDED.ipynb`](https://github.com/frank-morales2020/AST/blob/main/QC_AST_LEAN_LINK_EXTENDED.ipynb) recomputes all ten kernel constants in exact rational arithmetic against the theorems that prove them (10/10 match), tests `greenTao_truncation_enclosure` out to $N = 10^6$, and sweeps each problem of `QC_AST.ipynb` across problem size. Its audit digest, `375ad036fb676e045e436c538ed53ff335bdeefc781db9ce1278d0e726f69c48`, hashes numerical results only and must match on any machine.
 
 ### 1. Main `AST.LEFM` Project (V1–V33)
 - **Lean:** `leanprover/lean4:v4.37.0-rc2`
